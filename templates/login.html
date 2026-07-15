@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐉 FF BIO UPDATER - PRO</title>
+    <style>
+        /* ===== style.css ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b0e1a 0%, #1a1f2f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 720px;
+            width: 100%;
+            background: rgba(22, 28, 46, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 35px 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(255, 215, 0, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #f5e56b;
+            text-shadow: 0 0 20px #f5b81b;
+            letter-spacing: 1px;
+        }
+
+        .header .badge {
+            background: linear-gradient(145deg, #2a3349, #1a2238);
+            padding: 6px 18px;
+            border-radius: 30px;
+            color: #f5c842;
+            font-size: 14px;
+            border: 1px solid #f5c84244;
+            font-weight: bold;
+        }
+
+        .verify-card {
+            background: #131b2b;
+            border-radius: 30px;
+            padding: 22px 20px;
+            margin-bottom: 30px;
+            border: 1px solid #2d3a55;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+            transition: all 0.3s ease;
+        }
+
+        .verify-card.verified {
+            border-color: #4ecdc4;
+            box-shadow: 0 0 30px rgba(78, 205, 196, 0.2);
+        }
+
+        .icon-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .icon-row span {
+            font-size: 32px;
+        }
+
+        .icon-row h3 {
+            color: #dfe7f5;
+            font-weight: 500;
+            font-size: 20px;
+        }
+
+        .verify-card p {
+            color: #8895b3;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .slider-box {
+            display: flex;
+            align-items: center;
+            background: #0d1422;
+            border-radius: 50px;
+            padding: 4px 6px 4px 18px;
+            border: 1px solid #3f4d70;
+            transition: 0.2s;
+        }
+
+        .slider-box span {
+            color: #afc0df;
+            font-size: 14px;
+            margin-right: 12px;
+        }
+
+        .slide-btn {
+            background: linear-gradient(145deg, #f5c842, #d4a020);
+            border: none;
+            color: #0d1422;
+            font-weight: bold;
+            padding: 10px 28px;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #f5b81b66;
+            transition: all 0.3s ease;
+            margin-left: auto;
+            font-size: 15px;
+        }
+
+        .slide-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #f5b81b99;
+        }
+
+        .slide-btn:active {
+            transform: scale(0.95);
+        }
+
+        .slide-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-row {
+            margin-top: 12px;
+            text-align: right;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .cred-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            background: #101826;
+            padding: 12px 16px;
+            border-radius: 40px;
+            margin-bottom: 30px;
+            border: 1px solid #2b3855;
+        }
+
+        .cred-bar a {
+            color: #d2dff5;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 4px 6px;
+            transition: 0.2s;
+        }
+
+        .cred-bar a:hover {
+            color: #f5d742;
+            transform: translateY(-2px);
+        }
+
+        .cred-bar .highlight {
+            color: #f5c842;
+        }
+
+        .bio-section {
+            background: #101826;
+            border-radius: 28px;
+            padding: 20px 18px;
+            border: 1px solid #2b3855;
+            margin-bottom: 24px;
+            animation: slideDown 0.4s ease;
+            display: none;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            color: #b2c3e0;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .bio-section textarea {
+            width: 100%;
+            background: #0a0f1c;
+            border: 2px solid #293756;
+            border-radius: 20px;
+            padding: 14px 16px;
+            color: #f0f4ff;
+            font-size: 15px;
+            resize: vertical;
+            min-height: 90px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .bio-section textarea:focus {
+            border-color: #f5c842;
+            box-shadow: 0 0 20px rgba(245, 200, 66, 0.1);
+        }
+
+        .preview-box {
+            background: #0a0f1c;
+            border-radius: 20px;
+            padding: 18px 16px;
+            margin-top: 14px;
+            border: 1px dashed #3c4b6e;
+            transition: 0.3s;
+        }
+
+        .preview-box:hover {
+            border-color: #f5c842;
+        }
+
+        .preview-label {
+            color: #7f8fb2;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .preview-content {
+            color: #eef3ff;
+            font-size: 18px;
+            min-height: 36px;
+            word-break: break-word;
+            transition: 0.3s;
+        }
+
+        .format-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            margin: 18px 0 8px;
+        }
+
+        .format-group button {
+            background: #1d2842;
+            border: none;
+            color: #ccd9f0;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid #33405f;
+            transition: all 0.2s;
+        }
+
+        .format-group button:hover {
+            background: #2e3d60;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .format-group button:active {
+            transform: scale(0.95);
+        }
+
+        .color-picker-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 12px 0 6px;
+        }
+
+        .color-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 40px;
+            border: 2px solid #2f3d60;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.15);
+            border-color: #f5c842;
+            box-shadow: 0 0 20px rgba(245, 200, 66, 0.3);
+        }
+
+        .color-dot.active {
+            border-color: #f5c842;
+            box-shadow: 0 0 20px rgba(245, 200, 66, 0.4);
+        }
+
+        .auth-section {
+            background: #101826;
+            border-radius: 28px;
+            padding: 18px 16px;
+            border: 1px solid #2b3855;
+            margin: 18px 0;
+            animation: slideDown 0.4s ease;
+            display: none;
+        }
+
+        .auth-title {
+            color: #b2c3e0;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .auth-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 8px;
+        }
+
+        .auth-options button {
+            background: #1d2842;
+            border: 1px solid #33405f;
+            color: #b7c9e2;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .auth-options button:hover {
+            background: #2e3d60;
+            color: #fff;
+        }
+
+        .auth-options button.active {
+            background: #f5c842;
+            color: #0d1422;
+            border-color: #f5c842;
+            box-shadow: 0 0 20px rgba(245, 200, 66, 0.2);
+        }
+
+        #authInputFields input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 20px;
+            background: #0a0f1c;
+            border: 2px solid #293756;
+            color: #f0f4ff;
+            font-size: 14px;
+            transition: 0.3s;
+            margin-bottom: 8px;
+        }
+
+        #authInputFields input:last-child {
+            margin-bottom: 0;
+        }
+
+        #authInputFields input:focus {
+            border-color: #f5c842;
+            outline: none;
+            box-shadow: 0 0 20px rgba(245, 200, 66, 0.1);
+        }
+
+        .region-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            margin-top: 18px;
+        }
+
+        .region-group button {
+            background: #0f182a;
+            border: 1px solid #2a3857;
+            color: #b0c2e0;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .region-group button:hover {
+            background: #1f2d4e;
+            border-color: #f5c842;
+        }
+
+        .region-group button.active {
+            background: #f5c842;
+            color: #0d1422;
+            border-color: #f5c842;
+            box-shadow: 0 0 20px rgba(245, 200, 66, 0.2);
+        }
+
+        #updateBioBtn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px;
+            background: linear-gradient(145deg, #f5c842, #d4a020);
+            border: none;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #0d1422;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(245, 200, 66, 0.3);
+            transition: all 0.3s;
+        }
+
+        #updateBioBtn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(245, 200, 66, 0.4);
+        }
+
+        #updateBioBtn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        #updateBioBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .footer-verify {
+            text-align: center;
+            margin-top: 28px;
+            color: #6f7e9e;
+            border-top: 1px solid #202d48;
+            padding-top: 22px;
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-verify span {
+            background: #1c2844;
+            padding: 6px 24px;
+            border-radius: 60px;
+            border: 1px solid #3d4d72;
+        }
+
+        #statusMessage {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 14px;
+            min-height: 24px;
+            transition: 0.3s;
+        }
+
+        .status-success { color: #4ecdc4 !important; }
+        .status-error { color: #ff6b6b !important; }
+        .status-loading { color: #f5c842 !important; }
+
+        /* ===== রেসপন্সিভ ===== */
+        @media (max-width: 500px) {
+            .container { padding: 20px 12px; }
+            .header h1 { font-size: 22px; }
+            .cred-bar { flex-direction: column; align-items: center; gap: 8px; }
+            .slider-box { flex-wrap: wrap; justify-content: center; }
+            .slider-box span { margin-bottom: 8px; }
+            .slide-btn { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- হেডার -->
+    <div class="header">
+        <h1>🐉 FF BIO UPDATER</h1>
+        <div class="badge">⚡ PRO v3.0</div>
+    </div>
+
+    <!-- ভেরিফিকেশন -->
+    <div class="verify-card" id="verifyCard">
+        <div class="icon-row">
+            <span>🤖</span>
+            <h3>🔒 Human Verification</h3>
+        </div>
+        <p>Please verify you're human to access the tool<br>Protected by advanced security</p>
+        <div class="slider-box">
+            <span>👉 Drag the slider to the right</span>
+            <button class="slide-btn" id="verifyBtn" onclick="verifyHuman()">⟳ Slide to verify</button>
+        </div>
+        <div class="status-row">
+            <span id="verifyStatus" style="color: #ff6b6b;">⛔ Not Verified</span>
+        </div>
+    </div>
+
+    <!-- ক্রেডিট -->
+    <div class="cred-bar">
+        <a href="#">🐉 FF BIO UPDATER</a>
+        <a href="#" class="highlight">⚡ Credit by DEV YT</a>
+        <a href="#" onclick="alert('📱 Telegram: @yourchannel')">📱 TELEGRAM</a>
+        <a href="#" onclick="alert('📢 Join our channel: https://t.me/yourchannel')">📢 JOINING CHANNEL</a>
+    </div>
+
+    <!-- বায়ো এডিটর -->
+    <div class="bio-section" id="bioSection">
+        <div class="label-row">
+            <span>✏️ Bio Editor</span>
+            <span><span id="charCount">0</span> / 250</span>
+        </div>
+        <textarea id="bioInput" placeholder="Write your new bio..." maxlength="250" oninput="updatePreview()"></textarea>
+
+        <div class="preview-box">
+            <div class="preview-label">📺 Live Preview</div>
+            <div class="preview-content" id="previewText">Your bio will appear here</div>
+        </div>
+
+        <div class="format-group">
+            <button onclick="wrapText('**', '**')">Bold</button>
+            <button onclick="wrapText('*', '*')">Italic</button>
+            <button onclick="wrapText('~', '~')">Curve</button>
+            <button onclick="wrapText('__', '__')">Underline</button>
+            <button onclick="wrapText('~~', '~~')">Strike</button>
+            <button onclick="clearBio()">🗑️ Clear</button>
+        </div>
+
+        <div class="color-picker-group">
+            <div class="color-dot" style="background:#ffffff;" onclick="changeColor('#ffffff')"></div>
+            <div class="color-dot" style="background:#f5c842;" onclick="changeColor('#f5c842')"></div>
+            <div class="color-dot" style="background:#ff6b6b;" onclick="changeColor('#ff6b6b')"></div>
+            <div class="color-dot" style="background:#4ecdc4;" onclick="changeColor('#4ecdc4')"></div>
+            <div class="color-dot" style="background:#a29bfe;" onclick="changeColor('#a29bfe')"></div>
+            <div class="color-dot" style="background:#fd79a8;" onclick="changeColor('#fd79a8')"></div>
+            <div class="color-dot" style="background:#fdcb6e;" onclick="changeColor('#fdcb6e')"></div>
+        </div>
+    </div>
+
+    <!-- অথেনটিকেশন -->
+    <div class="auth-section" id="authSection">
+        <div class="auth-title">🔐 Auth Method</div>
+        <div class="auth-options">
+            <button onclick="selectAuth('jwt')" id="authJwt" class="active">JWT Token</button>
+            <button onclick="selectAuth('uid')" id="authUid">UID & Password</button>
+            <button onclick="selectAuth('access')" id="authAccess">Access Token</button>
+            <button onclick="selectAuth('eat')" id="authEat">EAT Token</button>
+        </div>
+
+        <div id="authInputFields" style="margin-top: 15px;">
+            <input type="text" id="authInput1" placeholder="Enter JWT Token">
+            <input type="text" id="authInput2" placeholder="Confirm Token">
+        </div>
+
+        <div class="region-group">
+            <button onclick="selectRegion('ind')" id="regionInd" class="active">🇮🇳 IND - India</button>
+            <button onclick="selectRegion('bd')" id="regionBd">🇧🇩 BD - Bangladesh</button>
+            <button onclick="selectRegion('sg')" id="regionSg">🇸🇬 SG - Singapore</button>
+            <button onclick="selectRegion('br')" id="regionBr">🇧🇷 BR - Brazil</button>
+            <button onclick="selectRegion('us')" id="regionUs">🇺🇸 US - USA</button>
+            <button onclick="selectRegion('eu')" id="regionEu">🇪🇺 EU - Europe</button>
+        </div>
+
+        <button id="updateBioBtn" onclick="updateBio()">🚀 UPDATE BIO</button>
+        <div id="statusMessage"></div>
+    </div>
+
+    <div class="footer-verify">
+        <span>🔒 Verify First</span>
+    </div>
+</div>
+
+<script>
+    // ===== script.js =====
+    let isVerified = false;
+    let selectedAuth = 'jwt';
+    let selectedRegion = 'ind';
+
+    // ===== ভেরিফিকেশন =====
+    function verifyHuman() {
+        const btn = document.getElementById('verifyBtn');
+        const status = document.getElementById('verifyStatus');
+        const card = document.getElementById('verifyCard');
+        const bioSection = document.getElementById('bioSection');
+        const authSection = document.getElementById('authSection');
+
+        if (isVerified) {
+            showStatus('✅ Already verified!', 'success');
+            return;
+        }
+
+        btn.textContent = '⏳ Verifying...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            isVerified = true;
+            btn.textContent = '✅ Verified';
+            btn.style.background = '#4ecdc4';
+            status.textContent = '✅ Successfully Verified!';
+            status.style.color = '#4ecdc4';
+            card.classList.add('verified');
+            bioSection.style.display = 'block';
+            authSection.style.display = 'block';
+            document.querySelector('.footer-verify span').textContent = '✅ Verified User';
+            showStatus('✅ Verification successful! You can now update your bio.', 'success');
+        }, 1500);
+    }
+
+    // ===== বায়ো প্রিভিউ =====
+    function updatePreview() {
+        const input = document.getElementById('bioInput');
+        const preview = document.getElementById('previewText');
+        const count = document.getElementById('charCount');
+        const val = input.value;
+        count.textContent = val.length;
+        preview.textContent = val || 'Your bio will appear here';
+
+        if (val.length > 230) {
+            count.style.color = '#ff6b6b';
+        } else {
+            count.style.color = '#b2c3e0';
+        }
+    }
+
+    // ===== ফরম্যাটিং =====
+    function wrapText(open, close) {
+        const input = document.getElementById('bioInput');
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        const selected = input.value.substring(start, end);
+
+        if (selected) {
+            const newText = input.value.substring(0, start) + open + selected + close + input.value.substring(end);
+            input.value = newText;
+            input.focus();
+            input.setSelectionRange(start + open.length, end + open.length);
+        } else {
+            const cursor = input.selectionStart;
+            const newText = input.value.substring(0, cursor) + open + close + input.value.substring(cursor);
+            input.value = newText;
+            input.focus();
+            input.setSelectionRange(cursor + open.length, cursor + open.length);
+        }
+        updatePreview();
+    }
+
+    function clearBio() {
+        document.getElementById('bioInput').value = '';
+        updatePreview();
+    }
+
+    // ===== কালার চেঞ্জ =====
+    function changeColor(color) {
+        const preview = document.getElementById('previewText');
+        preview.style.color = color;
+
+        document.querySelectorAll('.color-dot').forEach(dot => {
+            dot.classList.remove('active');
+            const bgColor = dot.style.backgroundColor;
+            if (bgColor === color || (color === '#ffffff' && bgColor === 'rgb(255, 255, 255)')) {
+                dot.classList.add('active');
+            }
+        });
+    }
+
+    // ===== অথেনটিকেশন সিলেক্ট =====
+    function selectAuth(type) {
+        selectedAuth = type;
+        document.querySelectorAll('.auth-options button').forEach(btn => btn.classList.remove('active'));
+        const btnMap = {
+            'jwt': 'authJwt',
+            'uid': 'authUid',
+            'access': 'authAccess',
+            'eat': 'authEat'
+        };
+        document.getElementById(btnMap[type]).classList.add('active');
+
+        const input1 = document.getElementById('authInput1');
+        const input2 = document.getElementById('authInput2');
+
+        const labels = {
+            'jwt': ['Enter JWT Token', 'Confirm Token'],
+            'uid': ['Enter UID', 'Enter Password'],
+            'access': ['Enter Access Token', 'Confirm Token'],
+            'eat': ['Enter EAT Token', 'Confirm Token']
+        };
+
+        input1.placeholder = labels[type][0];
+        input2.placeholder = labels[type][1];
+        input2.type = (type === 'uid') ? 'password' : 'text';
+    }
+
+    // ===== রিজিয়ন সিলেক্ট =====
+    function selectRegion(region) {
+        selectedRegion = region;
+        document.querySelectorAll('.region-group button').forEach(btn => btn.classList.remove('active'));
+        const regionMap = {
+            'ind': 'regionInd',
+            'bd': 'regionBd',
+            'sg': 'regionSg',
+            'br': 'regionBr',
+            'us': 'regionUs',
+            'eu': 'regionEu'
+        };
+        document.getElementById(regionMap[region]).classList.add('active');
+    }
+
+    // ===== বায়ো আপডেট =====
+    function updateBio() {
+        if (!isVerified) {
+            showStatus('⚠️ Please verify yourself first!', 'error');
+            return;
+        }
+
+        const bio = document.getElementById('bioInput').value.trim();
+        if (!bio) {
+            showStatus('⚠️ Please write a bio first!', 'error');
+            return;
+        }
+
+        const auth1 = document.getElementById('authInput1').value.trim();
+        const auth2 = document.getElementById('authInput2').value.trim();
+
+        if (!auth1 || !auth2) {
+            showStatus('⚠️ Please fill in all authentication fields!', 'error');
+            return;
+        }
+
+        const btn = document.getElementById('updateBioBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Updating...';
+        showStatus('⏳ Updating bio... Please wait.', 'loading');
+
+        setTimeout(() => {
+            // ডেমো সাফল্য
+            showStatus('✅ Bio updated successfully!', 'success');
+            btn.textContent = '✅ Updated!';
+            btn.style.background = '#4ecdc4';
+
+            // কনসোলে লগ
+            console.log('=== FF BIO UPDATE ===');
+            console.log('Auth Method:', selectedAuth);
+            console.log('Region:', selectedRegion);
+            console.log('Bio:', bio);
+            console.log('Credentials:', { auth1, auth2 });
+            console.log('=====================');
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = '🚀 UPDATE BIO';
+                btn.style.background = 'linear-gradient(145deg, #f5c842, #d4a020)';
+            }, 2000);
+        }, 2000);
+    }
+
+    // ===== স্ট্যাটাস মেসেজ =====
+    function showStatus(message, type = 'info') {
+        const status = document.getElementById('statusMessage');
+        status.textContent = message;
+        status.className = '';
+        if (type === 'success') status.classList.add('status-success');
+        if (type === 'error') status.classList.add('status-error');
+        if (type === 'loading') status.classList.add('status-loading');
+    }
+
+    // ===== ইনিশিয়ালাইজ =====
+    document.addEventListener('DOMContentLoaded', function() {
+        selectAuth('jwt');
+        selectRegion('ind');
+        updatePreview();
+
+        document.getElementById('authInput1').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') document.getElementById('authInput2').focus();
+        });
+        document.getElementById('authInput2').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') updateBio();
+        });
+    });
+</script>
+
+</body>
+</html>

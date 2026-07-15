@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐉 FF BIO UPDATER</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b0e1a 0%, #1a1f2f 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(22, 28, 46, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 35px 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(255, 215, 0, 0.2);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      color: #f5e56b;
+      text-shadow: 0 0 12px #f5b81b;
+      letter-spacing: 1px;
+    }
+
+    .header .badge {
+      background: #2a3349;
+      padding: 6px 16px;
+      border-radius: 30px;
+      color: #b7c9e2;
+      font-size: 14px;
+      border: 1px solid #3e4a66;
+    }
+
+    /* verification card */
+    .verify-card {
+      background: #131b2b;
+      border-radius: 30px;
+      padding: 22px 20px;
+      margin-bottom: 30px;
+      border: 1px solid #2d3a55;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .verify-card .icon-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .verify-card .icon-row span {
+      font-size: 32px;
+    }
+
+    .verify-card .icon-row h3 {
+      color: #dfe7f5;
+      font-weight: 500;
+      font-size: 20px;
+    }
+
+    .verify-card p {
+      color: #8895b3;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .slider-box {
+      display: flex;
+      align-items: center;
+      background: #0d1422;
+      border-radius: 50px;
+      padding: 4px 6px 4px 18px;
+      border: 1px solid #3f4d70;
+      transition: 0.2s;
+    }
+
+    .slider-box span {
+      color: #afc0df;
+      font-size: 14px;
+      margin-right: 12px;
+    }
+
+    .slider-box .slide-btn {
+      background: #f5c842;
+      border: none;
+      color: #0d1422;
+      font-weight: bold;
+      padding: 10px 28px;
+      border-radius: 40px;
+      cursor: pointer;
+      box-shadow: 0 0 16px #f5b81b88;
+      transition: 0.15s;
+      margin-left: auto;
+      font-size: 15px;
+    }
+
+    .slider-box .slide-btn:hover {
+      background: #ffe074;
+      transform: scale(1.02);
+    }
+
+    .refresh-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+      gap: 18px;
+      color: #6f7e9e;
+      font-size: 13px;
+    }
+
+    .refresh-row i {
+      cursor: pointer;
+      font-style: normal;
+      background: #1f2840;
+      padding: 2px 14px;
+      border-radius: 30px;
+    }
+
+    /* creds & social */
+    .cred-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      background: #101826;
+      padding: 12px 16px;
+      border-radius: 40px;
+      margin-bottom: 30px;
+      border: 1px solid #2b3855;
+    }
+
+    .cred-bar a {
+      color: #d2dff5;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 6px;
+    }
+
+    .cred-bar a:hover {
+      color: #f5d742;
+    }
+
+    .cred-bar .highlight {
+      color: #f5c842;
+    }
+
+    /* bio editor */
+    .bio-section {
+      background: #101826;
+      border-radius: 28px;
+      padding: 20px 18px;
+      border: 1px solid #2b3855;
+      margin-bottom: 24px;
+    }
+
+    .bio-section .label-row {
+      display: flex;
+      justify-content: space-between;
+      color: #b2c3e0;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .bio-section textarea {
+      width: 100%;
+      background: #0a0f1c;
+      border: 1px solid #293756;
+      border-radius: 20px;
+      padding: 14px 16px;
+      color: #f0f4ff;
+      font-size: 15px;
+      resize: vertical;
+      min-height: 90px;
+      outline: none;
+    }
+
+    .bio-section textarea:focus {
+      border-color: #f5c842;
+    }
+
+    .preview-box {
+      background: #0a0f1c;
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-top: 14px;
+      border: 1px dashed #3c4b6e;
+    }
+
+    .preview-box .preview-label {
+      color: #7f8fb2;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .preview-box .preview-content {
+      color: #eef3ff;
+      font-size: 18px;
+      min-height: 36px;
+      word-break: break-word;
+    }
+
+    /* formatting buttons */
+    .format-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin: 18px 0 8px;
+    }
+
+    .format-group button {
+      background: #1d2842;
+      border: none;
+      color: #ccd9f0;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid #33405f;
+      transition: 0.1s;
+    }
+
+    .format-group button:hover {
+      background: #2e3d60;
+      color: #fff;
+    }
+
+    .color-picker-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 12px 0 6px;
+    }
+
+    .color-picker-group .color-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 40px;
+      border: 2px solid #2f3d60;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .color-picker-group .color-dot:hover {
+      transform: scale(1.12);
+      border-color: #f5c842;
+    }
+
+    /* auth methods */
+    .auth-section {
+      background: #101826;
+      border-radius: 28px;
+      padding: 18px 16px;
+      border: 1px solid #2b3855;
+      margin: 18px 0;
+    }
+
+    .auth-section .auth-title {
+      color: #b2c3e0;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .auth-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+    }
+
+    .auth-options button {
+      background: #1d2842;
+      border: 1px solid #33405f;
+      color: #b7c9e2;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .auth-options button:hover {
+      background: #2e3d60;
+      color: #fff;
+    }
+
+    .region-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 18px;
+    }
+
+    .region-group button {
+      background: #0f182a;
+      border: 1px solid #2a3857;
+      color: #b0c2e0;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .region-group button:hover {
+      background: #1f2d4e;
+      border-color: #f5c842;
+    }
+
+    .footer-verify {
+      text-align: center;
+      margin-top: 28px;
+      color: #6f7e9e;
+      border-top: 1px solid #202d48;
+      padding-top: 22px;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    .footer-verify span {
+      background: #1c2844;
+      padding: 6px 24px;
+      border-radius: 60px;
+      border: 1px solid #3d4d72;
+    }
+
+    .footer-verify i {
+      color: #f5c842;
+    }
+
+    /* responsive */
+    @media (max-width: 500px) {
+      .container { padding: 20px 12px; }
+      .header h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- header -->
+    <div class="header">
+      <h1>🐉 FF BIO UPDATER</h1>
+      <div class="badge">⚡ v2.0</div>
+    </div>
+
+    <!-- HUMAN VERIFICATION -->
+    <div class="verify-card">
+      <div class="icon-row">
+        <span>🤖</span>
+        <h3>🔒 Human Verification</h3>
+      </div>
+      <p>Please verify you're human to access the tool<br>Protected by advanced security</p>
+      <div class="slider-box">
+        <span>👉 Drag the slider to the right</span>
+        <button class="slide-btn" onclick="alert('✅ Verified (Demo)')">⟳ Slide to verify</button>
+      </div>
+      <div class="refresh-row">
+        <span>Secure Connection</span>
+        <span>Session Active</span>
+        <i>⟳ Refresh</i>
+      </div>
+    </div>
+
+    <!-- Credit / social -->
+    <div class="cred-bar">
+      <a href="#">🐉 FF BIO UPDATER</a>
+      <a href="#" class="highlight">⚡ Credit by DEV YT</a>
+      <a href="#">📱 TELIGRAM ID</a>
+      <a href="#">📢 JOINING CHANNEL</a>
+    </div>
+
+    <!-- BIO EDITOR -->
+    <div class="bio-section">
+      <div class="label-row">
+        <span>✏️ Bio Editor</span>
+        <span><span id="charCount">0</span> / 250</span>
+      </div>
+      <textarea id="bioInput" placeholder="Write your new bio..." maxlength="250" oninput="updatePreview()"></textarea>
+
+      <!-- Live preview -->
+      <div class="preview-box">
+        <div class="preview-label">📺 Live Preview</div>
+        <div class="preview-content" id="previewText">Your bio will appear here</div>
+      </div>
+
+      <!-- Formatting -->
+      <div class="format-group">
+        <button onclick="wrapText('**', '**')">Bold</button>
+        <button onclick="wrapText('*', '*')">Italic</button>
+        <button onclick="wrapText('~', '~')">Curve</button>
+        <button onclick="wrapText('__', '__')">Underline</button>
+        <button onclick="wrapText('~~', '~~')">Strike</button>
+      </div>
+
+      <!-- Colors -->
+      <div class="color-picker-group">
+        <div class="color-dot" style="background:#ffffff;" onclick="changeColor('#ffffff')"></div>
+        <div class="color-dot" style="background:#f5c842;" onclick="changeColor('#f5c842')"></div>
+        <div class="color-dot" style="background:#ff6b6b;" onclick="changeColor('#ff6b6b')"></div>
+        <div class="color-dot" style="background:#4ecdc4;" onclick="changeColor('#4ecdc4')"></div>
+        <div class="color-dot" style="background:#a29bfe;" onclick="changeColor('#a29bfe')"></div>
+        <div class="color-dot" style="background:#fd79a8;" onclick="changeColor('#fd79a8')"></div>
+        <div class="color-dot" style="background:#fdcb6e;" onclick="changeColor('#fdcb6e')"></div>
+      </div>
+    </div>
+
+    <!-- AUTH METHOD -->
+    <div class="auth-section">
+      <div class="auth-title">🔐 Auth Method</div>
+      <div class="auth-options">
+        <button>JWT Token (Direct)</button>
+        <button>UID & Password</button>
+        <button>Access Token</button>
+        <button>EAT Token</button>
+      </div>
+
+      <!-- region -->
+      <div class="region-group">
+        <button>🇮🇳 IND - India</button>
+        <button>🇧🇩 BD - Bangladesh</button>
+        <button>🇸🇬 SG - Singapore</button>
+        <button>🇧🇷 BR - Brazil</button>
+        <button>🇺🇸 US - USA</button>
+        <button>🇪🇺 EU - Europe</button>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <div class="footer-verify">
+      <span>🔒 Verify First</span>
+    </div>
+  </div>
+
+  <script>
+    // preview update
+    function updatePreview() {
+      const input = document.getElementById('bioInput');
+      const preview = document.getElementById('previewText');
+      const count = document.getElementById('charCount');
+      let val = input.value;
+      count.textContent = val.length;
+      preview.textContent = val || 'Your bio will appear here';
+    }
+
+    // wrap text with formatting (demo)
+    function wrapText(open, close) {
+      const input = document.getElementById('bioInput');
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      const selected = input.value.substring(start, end);
+      if (selected) {
+        const newText = input.value.substring(0, start) + open + selected + close + input.value.substring(end);
+        input.value = newText;
+        input.focus();
+        input.setSelectionRange(start + open.length, end + open.length);
+        updatePreview();
+      } else {
+        // if nothing selected, just add at cursor
+        const cursor = input.selectionStart;
+        const newText = input.value.substring(0, cursor) + open + close + input.value.substring(cursor);
+        input.value = newText;
+        input.focus();
+        input.setSelectionRange(cursor + open.length, cursor + open.length);
+        updatePreview();
+      }
+    }
+
+    // change preview color (demo)
+    function changeColor(color) {
+      const preview = document.getElementById('previewText');
+      preview.style.color = color;
+    }
+
+    // initial char count
+    document.addEventListener('DOMContentLoaded', function() {
+      updatePreview();
+    });
+  </script>
+</body>
+</html>
